@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assistente de Gestão</title>
-<script>(function () { try { var t = localStorage.getItem("assistente-tema") || "escuro"; var l = t === "claro" || (t === "auto" && matchMedia("(prefers-color-scheme: light)").matches); document.documentElement.setAttribute("data-theme", l ? "light" : "dark"); } catch (e) {} })();</script>
+<script>(function () { try { var t = localStorage.getItem("assistente-tema") || "claro"; var l = t === "claro" || (t === "auto" && matchMedia("(prefers-color-scheme: light)").matches); document.documentElement.setAttribute("data-theme", l ? "light" : "dark"); } catch (e) {} })();</script>
 <style>
   :root {
     color-scheme: dark;
@@ -953,6 +953,177 @@
     body.ap-printing .ap-slide { page: apslide; break-after: page; break-inside: avoid; margin: 0 auto; }
     body.ap-printing .ap-slide:last-child { break-after: auto; }
   }
+  /* ---------- Visual de app (claro, azul, cantos arredondados, janelas que sobem de baixo) ---------- */
+  :root {
+    --bg: #0f1322; --surface: #171c2e; --raised: #1d2338; --hover: #252c45; --border: #272f48; --border-strong: #343e5c;
+    --text: #e9edf7; --text-2: #b3bdd3; --muted: #8590aa; --accent: #6b93ff; --accent-soft: rgba(107,147,255,.14);
+    --grad: linear-gradient(135deg, #3d7bff 0%, #5a4ff0 100%); --grad-shadow: 0 6px 18px rgba(74,92,255,.35);
+    --card: rgba(107,147,255,.09); --card-border: rgba(107,147,255,.2);
+    --page: radial-gradient(1200px 600px at 50% -10%, rgba(90,79,240,.18), transparent 60%), #0f1322;
+    --radius: 16px;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.18);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f5fc; --surface: #ffffff; --raised: #f4f6fc; --hover: #eceffa; --border: #e4e8f3; --border-strong: #d4dbeb;
+    --text: #0f1a2e; --text-2: #3d4963; --muted: #7c87a1; --accent: #2f6bff; --accent-soft: rgba(47,107,255,.10);
+    --good: #15934a; --warn: #a86a00; --bad: #e0464c; --grid: #e9edf6;
+    --card: #eef1fd; --card-border: #e0e6fb; --grad-shadow: 0 6px 18px rgba(63,90,255,.28);
+    --page: radial-gradient(1200px 600px at 50% -10%, #e6eaff, transparent 60%), #f3f5fc;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(30,41,90,.06);
+  }
+  @media screen {
+    body { background: var(--page); background-attachment: fixed; font-size: 14px; letter-spacing: -.005em; }
+    .topbar h1, .home-hi h2, .imp-head h2, .lock-in h1 { font-family: var(--sans); letter-spacing: -.02em; }
+    .topbar h1 { font-weight: 800; }
+
+    /* Botões em pílula, principal em degradê azul */
+    .btn { border-radius: 999px; padding: 7px 14px; background: var(--surface); border-color: var(--border-strong); font-weight: 500; }
+    .btn:hover { background: var(--hover); }
+    .btn.primary, [data-theme="light"] .btn.primary { background: var(--grad); border-color: transparent; color: #fff; box-shadow: var(--grad-shadow); }
+    .btn.ghost { background: none; box-shadow: none; }
+    select.ctl, input.ctl, textarea.ctl { border-radius: 12px; background: var(--surface); border-color: var(--border-strong); padding: 8px 12px; }
+    select.ctl:focus, input.ctl:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .icon-btn { border-radius: 10px; }
+    .seg { border: 0; background: var(--raised); border-radius: 999px; padding: 3px; gap: 2px; }
+    .seg button { background: none; border-radius: 999px; padding: 5px 11px; }
+    .seg button + button { border-left: 0; }
+    .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(16,24,40,.12); }
+    .chip { border-radius: 999px; background: var(--surface); padding: 5px 12px; }
+    .tag { border-radius: 999px; }
+
+    /* Cartões e painéis */
+    .panel { border-radius: var(--radius); border-color: var(--border); box-shadow: var(--shadow); }
+    .panel-head { border-bottom-color: var(--border); padding: 14px 18px; }
+    .panel-head h2 { font-size: 14.5px; font-weight: 700; }
+    .kpi { border-radius: var(--radius); }
+    .kpi[data-card] { border-top: 0; box-shadow: inset 0 3px 0 var(--kc), var(--shadow); }
+    .banner { border-radius: 14px; }
+
+    /* Menu lateral */
+    .side { background: var(--surface); border-right-color: var(--border); }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); border: 0; color: #fff; box-shadow: var(--grad-shadow); }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .brand b { font-weight: 800; font-size: 14.5px; }
+    .brand small, .assist-head small { display: flex; align-items: center; gap: 5px; }
+    .st-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; flex: none; }
+    .nav-label { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; }
+    .nav button { border-radius: 12px; padding: 9px 12px; font-weight: 500; }
+    .nav button[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    /* Assistente */
+    .assist { background: var(--surface); --wa-bg: transparent; --wa-in: var(--surface); --wa-out: #3d6cff; --wa-meta: var(--muted); --wa-head: var(--surface); --wa-text: var(--text); --wa-green: var(--accent); }
+    [data-theme="light"] .assist { --wa-bg: transparent; --wa-in: #fff; --wa-text: #0f1a2e; --wa-meta: #7c87a1; }
+    .assist-head { border-bottom: 0; padding: 12px 14px 6px; gap: 8px; background: transparent; }
+    .assist-head .avatar { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); box-shadow: var(--grad-shadow); }
+    .assist-head .avatar svg { width: 18px; height: 18px; color: #fff; }
+    .assist-head .who { margin-right: auto; min-width: 0; }
+    .assist-head b, .brand b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand > div { min-width: 0; }
+    .assist-head b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+    .assist-head small { font-size: 12px; }
+    .assist-head .icon-btn { width: 34px; height: 34px; color: var(--text-2); }
+    .assist-head .icon-btn:first-of-type { margin-left: 0; }
+    .assist-head .icon-btn svg { width: 18px; height: 18px; }
+    .hb-btn { display: none !important; }
+    .st-chips { display: flex; gap: 6px; padding: 2px 14px 10px; overflow-x: auto; scrollbar-width: none; }
+    .st-chips:empty { display: none; }
+    @media (min-width: 761px) { .st-chips { flex-wrap: wrap; } }
+    .st-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+    .st-chip i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .st-chip.off i { background: #a3acbf; }
+    .st-chip.warn { background: #fff4dc; border-color: #f6d690; color: #8a5a00; }
+    .st-chip.lock { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    [data-theme="dark"] .st-chip.warn { background: rgba(224,164,73,.12); border-color: rgba(224,164,73,.35); color: #f0c27a; }
+    .log { background: linear-gradient(180deg, transparent, var(--accent-soft) 160%); background-image: none; padding: 12px 16px; gap: 6px; }
+    [data-theme="light"] .log { background-image: none; background: linear-gradient(180deg, #fbfcff, #f2f4fd); }
+    [data-theme="dark"] .log { background: transparent; }
+    .day, [data-theme="light"] .day { background: var(--surface); border-color: var(--border); border-radius: 999px; padding: 3px 12px; font-size: 11.5px; box-shadow: none; }
+    .msg { border-radius: 18px; padding: 10px 14px; box-shadow: none; }
+    .msg.user { background: var(--grad); border-bottom-right-radius: 6px; box-shadow: var(--grad-shadow); font-weight: 500; }
+    .msg.bot, [data-theme="light"] .msg.bot { background: var(--wa-in); border: 1px solid var(--border); border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+    .msg .ticks { display: none; }
+    .msg code, [data-theme="light"] .msg.bot code { color: var(--accent); background: var(--accent-soft); border-radius: 6px; }
+    .msg .linkbtn, [data-theme="light"] .msg .linkbtn { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .msg .linkbtn:hover { text-decoration: underline; }
+    .msg .q-acts .btn, [data-theme="light"] .msg .q-acts .btn { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); font-weight: 500; }
+    .msg .q-acts .btn:hover { background: var(--hover); }
+    .suggest { background: transparent; padding: 6px 14px; }
+    .suggest button, [data-theme="light"] .suggest button { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-2); }
+    .cmd { background: transparent; border-top: 0; padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .cmd form { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px; gap: 6px; box-shadow: 0 6px 20px rgba(30,41,90,.08); }
+    .cmd form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 20px rgba(30,41,90,.08); }
+    .cmd input { background: transparent; border: 0; padding: 8px 4px; }
+    .cmd input:focus { border: 0; }
+    .menu-btn { width: 36px; height: 36px; border: 1px solid var(--border); color: var(--text-2); background: var(--raised); }
+    .menu-btn svg { width: 18px; height: 18px; }
+    .cmd .send { width: 40px; height: 40px; background: var(--grad); box-shadow: var(--grad-shadow); }
+    .cmd .send svg { width: 18px; height: 18px; }
+    .ac { border-radius: 14px; box-shadow: var(--shadow); }
+
+    /* Tela inicial: saudação e atalhos */
+    .home { display: none; flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; justify-content: center; gap: 22px; padding: 20px 18px; background: inherit; }
+    .assist.is-home .home { display: flex; }
+    .assist.is-home .log { display: none; }
+    .home-hi { text-align: center; }
+    .home-hi h2 { margin: 0; font-size: 26px; font-weight: 800; }
+    .home-hi p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .home-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 13px 13px 14px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); font: inherit; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+    .home-card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .home-card .hc-ic { font-size: 19px; line-height: 1; margin-bottom: 6px; }
+    .home-card b { font-size: 14px; font-weight: 700; }
+    .home-card span:last-child { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .home-note { margin: 0; text-align: center; color: var(--muted); font-size: 12.5px; }
+    .home-note code { font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; }
+
+    /* "Hoje" na conversa */
+    .hj { min-width: min(300px, 100%); display: flex; flex-direction: column; gap: 5px; }
+    .hj-title { font-size: 16px; font-weight: 800; margin-bottom: 2px; } .hj-title small { color: var(--wa-meta); font-weight: 500; font-size: 12px; margin-left: 4px; }
+    .hj-sec { margin-top: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wa-meta); }
+    .hj-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 11px; border-radius: 10px; background: var(--raised); font-size: 13px; font-weight: 600; }
+    .hj-row small { color: var(--wa-meta); font-weight: 500; margin-left: 4px; }
+    .hj-row em { font-style: normal; font-size: 12px; color: var(--wa-meta); white-space: nowrap; font-weight: 500; }
+    .hj-row em.bad { color: var(--bad); }
+    .hj-row.zero { font-weight: 500; color: var(--wa-meta); }
+    .hj-more { align-self: flex-start; }
+
+    /* Janelas */
+    dialog.imp { border-radius: 22px; border-color: var(--border); }
+    dialog.imp::backdrop, [data-theme="light"] dialog.imp::backdrop { background: rgba(15,23,42,.45); backdrop-filter: blur(2px); }
+    .imp-head { border-bottom: 0; padding: 18px 20px 8px; }
+    .imp-head h2 { font-size: 18px; font-weight: 800; }
+    .imp-head .icon-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--raised); }
+    .imp-foot { border-top: 1px solid var(--border); }
+    .drop { border-radius: 16px; }
+    .bfield > label, .cfg label.lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .tema-seg button, .cfg-net button, .wipe-opt button { border-radius: 14px; }
+    #cfgNome { width: 100%; margin-bottom: 6px; }
+
+    .cover-mark { background: var(--grad) !important; color: #fff; }
+    .toast { border-radius: 999px; background: #111a2e; color: #fff; border: 0; padding: 9px 16px; }
+    .assist-toggle { border-radius: 999px; padding: 11px 18px; }
+    .drawer-veil { display: none; }
+  }
+  @media screen and (max-width: 760px) {
+    .side { display: flex; position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 86vw); z-index: 60; transform: translateX(-104%); transition: transform .22s ease; box-shadow: 0 0 40px rgba(15,23,42,.25); padding-top: calc(18px + env(safe-area-inset-top, 0px)); visibility: hidden; }
+    .app.drawer-open .side { transform: none; visibility: visible; }
+    .app.drawer-open .drawer-veil { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(15,23,42,.35); }
+    .hb-btn { display: inline-grid !important; }
+    .mobile-nav { align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .mobile-nav .hb-btn { place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 10px; flex: none; color: var(--text); }
+    .mobile-nav .hb-btn svg { width: 20px; height: 20px; }
+    .mobile-nav button { border-radius: 999px; padding: 6px 13px; font-weight: 500; }
+    .mobile-nav button[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .assist { width: 100%; background: var(--surface); }
+    .assist-head { padding-top: 10px; }
+    .assist-head .tema-btn { display: none; }
+    .home-hi h2 { font-size: 24px; }
+    /* Janelas sobem de baixo, como no app */
+    dialog.imp[open] { inset: auto 0 0 0; margin: 0; width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 22px 22px 0 0; border-bottom: 0; animation: sheetUp .24s ease-out; padding-bottom: env(safe-area-inset-bottom, 0px); }
+    dialog.imp .imp-head::before { content: ""; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--border-strong); }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+  }
 </style>
 
 <div class="app">
@@ -960,8 +1131,8 @@
 
   <aside class="side" aria-label="Navegação">
     <div class="brand">
-      <div class="brand-mark">AG</div>
-      <div><b>Assistente de Gestão</b><small>Protótipo</small></div>
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></div>
+      <div><b>Assistente de Gestão</b><small><i class="st-dot" aria-hidden="true"></i>pronto</small></div>
     </div>
     <div class="nav" id="nav">
       <div class="nav-label">Áreas</div>
@@ -978,25 +1149,30 @@
     </div>
   </aside>
 
+  <div class="drawer-veil" data-act="drawer" aria-hidden="true"></div>
   <main class="main" id="main"><div class="main-inner" id="view"></div></main>
 
   <section class="assist" id="assist" aria-label="Assistente">
     <div class="assist-head">
-      <span class="avatar" aria-hidden="true">AG<i></i></span>
-      <div class="who"><b>Assistente de Gestão</b><small id="assistStatus">online</small></div>
-      <button class="icon-btn tema-btn" data-act="tema" title="Trocar entre tema claro e escuro" aria-label="Trocar entre tema claro e escuro" style="margin-left:auto">☀️</button>
+      <button class="icon-btn hb-btn" type="button" data-act="drawer" title="Menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>
+      <div class="who"><b>Assistente de Gestão</b><small><i class="st-dot" aria-hidden="true"></i><span id="assistStatus">pronto</span></small></div>
+      <button class="icon-btn tema-btn" data-act="tema" title="Trocar entre tema claro e escuro" aria-label="Trocar entre tema claro e escuro">☀️</button>
       <button class="icon-btn" data-act="settings" title="Configurações: internet e IA" aria-label="Configurações: internet e IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="icon-btn" type="button" data-act="newChat" title="Nova conversa" aria-label="Nova conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button>
       <button class="icon-btn" id="closeAssist" title="Fechar assistente" aria-label="Fechar assistente">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+    <div class="st-chips" id="stChips" aria-label="Situação"></div>
+    <div class="home" id="home"></div>
     <div class="log" id="log" aria-live="polite"></div>
     <div class="suggest" id="suggest"></div>
     <div class="cmd">
       <div class="ac" id="ac" role="listbox" hidden></div>
       <form id="cmdForm" autocomplete="off">
-        <button class="menu-btn" type="button" data-run="menu" aria-label="Menu de pedidos" title="Menu de pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-        <input id="cmdInput" placeholder="Mensagem" aria-label="Mensagem para o assistente">
+        <button class="menu-btn" type="button" data-run="menu" aria-label="Menu de pedidos" title="Menu de pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input id="cmdInput" placeholder="Pergunte ao assistente" aria-label="Mensagem para o assistente">
         <button class="send" type="submit" aria-label="Enviar" title="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.5-7.5a1 1 0 0 0 0-1.8L3.4 3.6a1 1 0 0 0-1.4 1.1L4 11l9 1-9 1-2 6.3a1 1 0 0 0 1.4 1.1z"/></svg></button>
       </form>
     </div>
@@ -2146,7 +2322,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     $("#sheetNav").innerHTML = '<div class="nav-label">Planilhas</div>' + state.sheets.map(s =>
       `<div class="nav-item"><button data-sheet="${s.id}" aria-current="${state.view === "planilhas" && s.id === state.activeSheet}">${ICONS.sheet}<span>${esc(s.name)}</span><span class="count">${s.rows.length}</span></button><button class="icon-btn nav-del" data-delsheet="${s.id}" title="Apagar ${esc(s.name)}" aria-label="Apagar planilha ${esc(s.name)}">${ICONS.trash}</button></div>`).join("")
       + `<button data-act="import">${ICONS.up}Importar dados</button>`;
-    $("#mobileNav").innerHTML = VIEWS.map(([k, l]) => `<button data-view="${k}" aria-current="${state.view === k}">${l}</button>`).join("");
+ updateChips();
+    $("#mobileNav").innerHTML = `<button type="button" class="hb-btn" data-act="drawer" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>` + VIEWS.map(([k, l]) => `<button data-view="${k}" aria-current="${state.view === k}">${l}</button>`).join("");
   }
 
   let charts = [];
@@ -3781,7 +3958,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       log.appendChild(typing); setStatus("digitando…");
       setTimeout(() => {
         el.hidden = false;
-        if (--pendingMsgs === 0) { typing.remove(); setStatus("online"); } else log.appendChild(typing);
+        if (--pendingMsgs === 0) { typing.remove(); setStatus("pronto"); } else log.appendChild(typing);
         log.scrollTop = log.scrollHeight;
       }, revealAt - now);
     }
@@ -3832,6 +4009,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (sh && (m = n.match(/^(?:abrir|usar|mostrar|aplicar|ir para)\s+(?:a\s+)?visao\s+(.+)$/))) { const v = viewsOf(sh).find(x => norm(x.name) === m[1].trim()) || viewsOf(sh).find(x => norm(x.name).includes(m[1].trim())); if (!v) return say(`Não achei a visão “${esc(m[1])}”. Digite ${code("visões")} para ver as salvas.`, "bot", "err"); applyView(v.id); return say(`Visão <b>★ ${esc(v.name)}</b>: ${esc(filterLabel(sh))}.`); }
     if (/^(capa|inicio|tela inicial|abertura)$/.test(n)) { showCover(); return say("Abri a capa."); }
     if (!nested && (qFicha(raw) || qSemana(raw) || qConferir(raw))) return;
+    if (!nested && /^(hoje|atencao( de)? hoje|o que (tem|ha) (pra|para) hoje|agenda (de )?hoje|meu dia)\??$/.test(n)) return hojeShow(sh);
     if (sh && /^(mostrar|ver|ligar|voltar|exibir|abrir) (os )?(velocimetros|indicadores do mes)$/.test(n)) { if (state.gaugeHide) delete state.gaugeHide[sh.id]; goto("painel"); return say(gaugeData(sh)?.items.length ? "Velocímetros dos indicadores do mês no alto do painel." : "Não consegui calcular os indicadores com esta planilha. Confira as colunas em <b>Relatório</b> → Preencher automaticamente.", "bot", gaugeData(sh)?.items.length ? "" : "err"); }
     if (sh && /^(esconder|ocultar|tirar|desligar) (os )?(velocimetros|indicadores do mes)$/.test(n)) { state.gaugeHide = { ...(state.gaugeHide || {}), [sh.id]: true }; render(); return say(`Escondi os velocímetros. Para voltar: ${code("mostrar velocímetros")}.`); }
     if ((m = n.match(/^(?:usar |mudar para |trocar para |por |colocar |ativar |ligar )?(?:o )?(?:tema|modo|fundo|visual) (claro|branco|escuro|preto|noturno|automatico|do aparelho|igual ao aparelho|do sistema)$/))) { const v = /claro|branco/.test(m[1]) ? "claro" : /escuro|preto|noturno/.test(m[1]) ? "escuro" : "auto"; applyTema(v); return say(v === "auto" ? "Tema igual ao do aparelho: claro de dia, escuro quando o aparelho estiver no modo escuro." : `Tema ${v} ligado. Para trocar: botão ${v === "claro" ? "🌙" : "☀️"} no alto do chat, ou ⚙️ Configurações › Aparência.`); }
@@ -3843,7 +4021,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (/^(modo offline|ficar offline|desligar (a )?internet|sem internet)$/.test(n)) { cfg.online = false; saveCfg(); return say("📴 <b>Modo offline ligado.</b> Não busco nada na internet; APIs e IA ficam desligadas. Para voltar: " + code("modo online") + "."); }
     if (/^(modo online|ficar online|ligar (a )?internet)$/.test(n)) { cfg.online = true; saveCfg(); const e = aiEngine(); return say(`🌐 <b>Modo online.</b> ${e ? `IA: ${e.kind === "sample" ? "Claude do link" : AI_PROVIDERS[e.id].name}.` : "IA desligada; para ligar, abra ⚙️ Configurações."}`); }
     if (/^(ajuda|help|\?|comandos|o que (voce )?(faz|sabe))/.test(n)) return say(helpText());
-    if (/^limpar (conversa|chat|historico)/.test(n)) { log.innerHTML = ""; lastDay = ""; aiTurns = []; state.chat = []; return say("Conversa limpa."); }
+    if (/^limpar (conversa|chat|historico)/.test(n)) { clearChat(); toast("Conversa limpa."); return; }
     // Conversa: cumprimentos, agradecimentos e despedidas
     const hour = new Date().getHours(), hello = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
     if (/^((oi+e?|ola|opa|e ?ai|eae|hey|salve|bom dia|boa tarde|boa noite|tudo (bem|bom|certo|joia)|como (vai|voce esta|vc esta|vc ta|esta)|blz|beleza)[\s,!.?]*)+$/.test(n)) {
@@ -4951,7 +5129,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       const el = document.createElement("div");
       el.className = "lockscr"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "lockTitle");
       el.innerHTML = `<form class="lock-in" autocomplete="off">
-        <span class="cover-mark">AG</span>
+        <span class="cover-mark"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>
         <h1 id="lockTitle">Assistente de Gestão</h1>
         <p>🔒 Seus dados estão protegidos. Digite ${lockCfg.pin ? "o PIN" : "a senha"} para abrir.</p>
         <input class="ctl" type="password" id="lockPass" ${lockCfg.pin ? 'inputmode="numeric"' : ""} aria-label="${lockCfg.pin ? "PIN" : "Senha"}" autocomplete="current-password">
@@ -4997,7 +5175,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   const idleTooLong = () => protKey && lockCfg.min > 0 && Date.now() - lastAct > lockCfg.min * 60e3;
   setInterval(() => { if (idleTooLong()) lockNow(); }, 20000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && idleTooLong()) lockNow(); });
-  function updateLockBtn() { document.querySelectorAll('[data-act="lock"]').forEach(b => { b.hidden = !protKey; }); }
+  function updateLockBtn() { document.querySelectorAll('[data-act="lock"]').forEach(b => { b.hidden = !protKey; }); updateChips(); }
 
   // ---------- Ligar, mudar e tirar a senha ----------
   async function protectOn(pass, pin) {
@@ -5580,7 +5758,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   // ---------- Tema claro / escuro / igual ao aparelho (vale só neste aparelho) ----------
   const TEMA_KEY = "assistente-tema";
-  function temaPref() { try { return localStorage.getItem(TEMA_KEY) || "escuro"; } catch { return "escuro"; } }
+  function temaPref() { try { return localStorage.getItem(TEMA_KEY) || "claro"; } catch { return "claro"; } }
   const isLight = () => document.documentElement.dataset.theme === "light";
   function updateTemaBtn() {
     document.querySelectorAll(".tema-btn").forEach(b => { const l = isLight(); b.textContent = b.classList.contains("icon-btn") ? (l ? "🌙" : "☀️") : (l ? "🌙 Tema escuro" : "☀️ Tema claro"); b.title = l ? "Usar o tema escuro" : "Usar o tema claro"; });
@@ -5775,7 +5953,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function updateNetUI() {
     const e = aiEngine(), lbl = !cfg.online ? "Offline" : navigator.onLine === false ? "Online · sem sinal agora" : `Online · IA: ${!e ? "desligada" : e.kind === "sample" ? "Claude do link" : AI_PROVIDERS[e.id].short}`;
     const pill = $("#netPill"); if (pill) { pill.textContent = (cfg.online ? "🌐 " : "📴 ") + lbl; pill.title = "Internet e inteligência artificial"; }
-    const inp = $("#cmdInput"); if (inp) inp.placeholder = e ? "Pergunte ou peça o que quiser sobre seus dados" : "Mensagem (ou digite menu)";
+    const inp = $("#cmdInput"); if (inp) inp.placeholder = "Pergunte ao assistente";
+    updateChips();
   }
 
   // Chamada a uma API de IA com mensagens de erro em português.
@@ -5920,6 +6099,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const models = [...new Set([...(cfgModels[d.ai] || []), d.models[d.ai] || (p && p.model) || ""].filter(Boolean))];
     $("#cfgBody").innerHTML = `
       <div class="bfield"><label>Aparência</label>
+        <input class="ctl" id="cfgNome" maxlength="40" autocomplete="off" placeholder="Seu nome (aparece em “Olá, …” na tela inicial)" value="${esc(nomeUser())}">
         <div class="tema-seg" role="group" aria-label="Tema">${[["escuro", "🌙 Escuro"], ["claro", "☀️ Claro"], ["auto", "Igual ao aparelho"]].map(([v, l]) => `<button type="button" data-tema="${v}" aria-pressed="${temaPref() === v}">${l}</button>`).join("")}</div></div>
       <div class="bfield"><label>Internet</label>
         <div class="cfg-net" role="group" aria-label="Internet">
@@ -6259,7 +6439,7 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
       txt.innerHTML = (e?.code === "refused" ? "" : partial) + msg;
     } finally {
       if (aiCtl === ctl) aiCtl = null;
-      setStatus("online");
+      setStatus("pronto");
       remember("bot", el.classList.contains("err") ? "ai err" : "ai", txt.innerHTML, t0);
       if (aiChanged) { render(); save(); }
     }
@@ -7484,6 +7664,73 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
   });
 
   /* =====================================================================
+     Interface: tela inicial, chips de situação e menu lateral no celular
+     ===================================================================== */
+  const NOME_KEY = "assistente-nome";
+  const nomeUser = () => { try { return (localStorage.getItem(NOME_KEY) || "").trim().slice(0, 40); } catch { return ""; } };
+  const isPhone = () => matchMedia("(max-width: 760px)").matches;
+  const saudacao = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite"; };
+  const HOME_CARDS = [
+    ["📅", "Hoje", "Atrasos, paradas e o que pede atenção", 'data-run="hoje"'],
+    ["📥", "Importar planilha", "Excel, CSV ou PDF exportado do sistema", 'data-act="import"'],
+    ["📊", "Resumo da semana", "O que abriu, fechou e atrasou", 'data-run="resumo da semana"'],
+    ["🔎", "Ficha do equipamento", "Histórico, MTBF e custo pela etiqueta", 'data-act="ficha"'],
+  ];
+  function renderHome() {
+    const el = $("#home"); if (!el || !state) return;
+    const nome = nomeUser(), sh = sheet();
+    const note = hasSamples() ? `O painel mostra <b>dados de exemplo</b>. Para usar os seus, digite ${code("apagar exemplos")} e depois importe a planilha.`
+      : !state.sheets.length ? "Para começar, importe a planilha exportada do sistema ou arraste o arquivo para a página."
+      : `${state.sheets.length > 1 ? `${state.sheets.length} planilhas carregadas` : "Planilha carregada"}${sh ? `: <b>${esc(sh.name)}</b>` : ""}. Pergunte o que quiser ou toque em <b>+</b> para ver os pedidos prontos.`;
+    el.innerHTML = `<div class="home-hi"><h2>${nome ? `Olá, ${esc(nome)}` : `${saudacao()}!`}</h2><p>O que vamos fazer?</p></div>
+      <div class="home-grid">${HOME_CARDS.map(([i, t, d, a]) => `<button type="button" class="home-card" ${a}><span class="hc-ic" aria-hidden="true">${i}</span><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+      <p class="home-note">${note}</p>`;
+  }
+  // Sem mensagens na conversa: mostra a tela inicial (saudação e atalhos) no lugar dela.
+  function syncHome() {
+    const a = $("#assist"); if (!a) return;
+    const home = !log.querySelector(".msg");
+    if (home) renderHome();
+    a.classList.toggle("is-home", home);
+  }
+  new MutationObserver(syncHome).observe(log, { childList: true });
+  function clearChat() { log.innerHTML = ""; lastDay = ""; aiTurns = []; if (state) { state.chat = []; save(); } }
+
+  function updateChips() {
+    const el = $("#stChips"); if (!el || !state) return;
+    const e = aiEngine(), n = state.sheets.length;
+    const chips = [
+      [cfg.online && navigator.onLine !== false ? "ok" : "off", !cfg.online ? "Offline" : navigator.onLine === false ? "Sem sinal" : "Online", 'data-act="settings"'],
+      [e ? "ok" : "off", !e ? "IA desligada" : e.kind === "sample" ? "IA do Claude" : "IA: " + AI_PROVIDERS[e.id].short, 'data-act="settings"'],
+      [n ? "ok" : "off", n ? `${n} planilha${n > 1 ? "s" : ""}` : "Sem planilhas", n ? 'data-view="planilhas"' : 'data-act="import"'],
+      [protKey ? "lock" : "warn", protKey ? "🔒 Protegido" : "🔓 Sem senha", 'data-act="settings"'],
+    ];
+    el.innerHTML = chips.map(([k, t, a]) => `<button type="button" class="st-chip ${k}" ${a}>${k === "ok" || k === "off" ? '<i aria-hidden="true"></i>' : ""}${esc(t)}</button>`).join("");
+  }
+
+  // Celular: as áreas e planilhas ficam num menu que abre pelo ☰.
+  function toggleDrawer(open) { const a = $(".app"); a.classList.toggle("drawer-open", open ?? !a.classList.contains("drawer-open")); }
+  $(".side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.closest(".nav-del") || !isPhone()) return; toggleDrawer(false); if (b.closest("[data-view],[data-sheet]")) closeAssist(); });
+
+  // "Hoje": o que pede atenção, em lista curta por assunto.
+  function hojeShow(sh) {
+    const A = sh && attentionData(sh);
+    if (!A) return say(`Para ver o dia, importe a planilha de O.S. (com abertura, situação e data prevista). Toque em <b>+</b> e escolha importar.`, "bot", "err");
+    const C = A.C, osOf = r => C.os != null ? String(sh.rows[r.i][C.os] ?? "").trim() : "";
+    const secs = A.items.map(x => {
+      const n = x.n ?? x.rows.length;
+      if (!n) return `<div class="hj-sec">${esc(x.t)}</div><div class="hj-row zero"><span>Nada agora ✅</span></div>`;
+      const rows = x.rows.slice(0, 3).map(r => {
+        const d = x.k === "atrasadas" || x.k === "vencendo" ? r.prev : r.ab, os = osOf(r);
+        return `<div class="hj-row"><span>${esc(r.eq || (os ? "O.S. " + os : "—"))}${r.eq && os ? ` <small>O.S. ${esc(os)}</small>` : ""}</span><em class="${x.bad ? "bad" : ""}">${d ? fmtDMY(d) : ""}</em></div>`;
+      }).join("");
+      return `<div class="hj-sec">${esc(x.t)} · ${nfNum.format(n)}</div>${rows}<button type="button" class="linkbtn hj-more" data-att="${x.k}">Ver ${x.rows.length > 3 ? `as ${nfNum.format(x.rows.length)}` : "em tabela"}</button>`;
+    }).join("");
+    return say(`<div class="hj"><div class="hj-title">Hoje <small>${fmtDMY(new Date())}</small></div>${secs}</div>`);
+  }
+  $("#cfgDlg").addEventListener("input", e => { if (e.target.id === "cfgNome") { try { localStorage.setItem(NOME_KEY, e.target.value.trim()); } catch {} renderHome(); } });
+
+  /* =====================================================================
      Eventos
      ===================================================================== */
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 1800); }
@@ -7526,6 +7773,8 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
     if (t.dataset.gauge === "hide") { const sh = sheet(); state.gaugeHide = { ...(state.gaugeHide || {}), [sh.id]: true }; render(); toast("Velocímetros escondidos. Pelo chat: mostrar velocímetros"); return; }
     if (t.dataset.act === "tema") { applyTema(isLight() ? "escuro" : "claro"); return; }
     if (t.dataset.act === "ficha") { equipAsk(); return; }
+    if (t.dataset.act === "drawer") { toggleDrawer(); return; }
+    if (t.dataset.act === "newChat") { clearChat(); openAssist(); $("#cmdInput").focus(); return; }
     if (t.dataset.week === "show") { weeklyShow(); return; }
     if (t.dataset.week === "hide") { state.weekSeen = weekKey(TODAY); render(); toast("O resumo volta na próxima semana. Pelo chat: resumo da semana"); return; }
     if (t.dataset.goalflip != null && cdraft?.goal) { const g = cdraft.goal; cdraft.goalTxt = `${g.low ? "no mínimo" : "até"} ${String(cdraft.goalTxt || "").replace(/^\s*(no m[ií]nimo|no m[aá]ximo|at[eé]|pelo menos|menor que|maior que|acima de|abaixo de)\s*/i, "")}`; const i = $("#cMeta"); if (i) i.value = cdraft.goalTxt; applyCardTexts(); return; }
@@ -7739,7 +7988,7 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
     ].join("");
     el.innerHTML = `<div class="cover-in cover-noart">
       <div>
-        <div class="cover-brand"><span class="cover-mark">AG</span>Assistente de Gestão${DEMO ? ' <span class="tag" style="margin-left:6px">demonstração</span>' : ""}</div>
+        <div class="cover-brand"><span class="cover-mark"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>Assistente de Gestão${DEMO ? ' <span class="tag" style="margin-left:6px">demonstração</span>' : ""}</div>
         <h1 id="coverTitle">Suas planilhas viram <em>painel</em> numa conversa.</h1>
         <p class="cover-lead">Importe o relatório do seu sistema, conecte uma API e peça o que quer ver: cartões, gráficos, filtros e respostas, do seu jeito.</p>
         <div class="cover-status">${chips}</div>
@@ -7809,6 +8058,8 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
   updateNetUI();
   updateLockBtn();
   updateTemaBtn();
+  syncHome();
+  if (isPhone()) openAssist(); // no celular abre no assistente, como um app de conversa
   if (protKey && cloudDb && cloudLast === "") scheduleCloud(); // nuvem antiga sem criptografia: regrava protegida
   if (cfg.cover !== false) showCover();
   // Link próprio (GitHub Pages): guarda o assistente no aparelho para abrir mesmo sem internet.
@@ -7826,10 +8077,7 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
     say(`Experimente escrever:<ul>${DEMO.tips.map(t => `<li>${code(t)}</li>`).join("")}</ul>Também dá para ${code("importar dados")} com um arquivo seu (.xlsx, .csv ou .pdf); ele fica só neste navegador.`);
     return;
   }
-  if (fromCloud && !hadChat) say(`Carreguei suas ${state.sheets.length} planilha(s) salvas.`);
-  if (hasSamples()) say(`Oi! 👋 Sou seu assistente de gestão. Pode falar comigo como no WhatsApp. O painel mostra <b>dados de exemplo</b>. Para usar os seus, digite ${code("apagar exemplos")} e depois ${code("importar dados")} (ou arraste o arquivo exportado do seu sistema para esta página).`);
-  else say(`Oi! 👋 Sou seu assistente de gestão. Pode falar comigo como no WhatsApp: pergunte, peça gráficos, cartões ou tarefas. ${state.sheets.length ? `Suas planilhas estão carregadas. Digite ${code("resumo")} ou ${code("importar dados")}.` : `Para começar, digite ${code("importar dados")} ou arraste um arquivo .xlsx/.csv para a página.`}`);
-  if (hasSamples()) say(`Com o exemplo, experimente:<ul><li>${code("resumo")}</li><li>${code("criar gráfico de receita por categoria")}</li><li>${code("nova planilha Clientes com colunas Nome, Cidade, Valor")}</li><li>${code("nova tarefa Revisar orçamento até 30/10")}</li></ul>Digite ${code("ajuda")} para ver tudo.`);
+  // Sem conversa: a tela inicial (saudação e atalhos) faz as boas-vindas.
   }
 })();
 </script>
