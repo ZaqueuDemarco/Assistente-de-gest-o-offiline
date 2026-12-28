@@ -1130,6 +1130,49 @@
     dialog.imp .imp-head::before { content: ""; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--border-strong); }
     @keyframes sheetUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
   }
+  /* ---------- Críticos, agenda, inventário, foto e gráfico clicável ---------- */
+  .crit-list { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 6px; min-width: min(320px, 100%); }
+  .crit-row { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "n name" "n m"; gap: 0 10px; align-items: center; text-align: left; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--raised); color: var(--text); font: inherit; cursor: pointer; }
+  .crit-row:hover { border-color: var(--accent); }
+  .crit-n { grid-area: n; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: var(--good); }
+  .crit-n.warn { background: #e09a2b; } .crit-n.bad { background: var(--bad); }
+  .crit-name { grid-area: name; min-width: 0; } .crit-name b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+  .crit-name small { color: var(--muted); font-size: 11.5px; }
+  .crit-m { grid-area: m; color: var(--text-2); font-size: 12px; }
+  #agendaDlg, #invDlg { width: min(560px, calc(100vw - 32px)); }
+  .ag-head { display: flex; align-items: center; gap: 8px; } .ag-head h3 { margin: 0; font-size: 18px; font-weight: 800; flex: 1; text-align: center; }
+  .ag-head .icon-btn { width: 36px; height: 36px; font-size: 22px; background: var(--raised); }
+  .ag-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .ag-sum span { background: var(--raised); border-radius: 12px; padding: 8px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .ag-sum b { display: block; font-size: 18px; color: var(--text); } .ag-sum .ok b { color: var(--good); } .ag-sum .bad b { color: var(--bad); }
+  .ag-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .ag-w { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+  .ag-c { aspect-ratio: 1 / .9; border-radius: 10px; border: 1px solid transparent; background: var(--raised); color: var(--text-2); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; cursor: pointer; }
+  .ag-c.empty { background: none; } .ag-c:disabled { cursor: default; opacity: .55; }
+  .ag-c b { font-size: 13px; font-weight: 600; } .ag-c i { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 0 6px; border-radius: 999px; color: #fff; background: var(--accent); }
+  .ag-c.done i { background: var(--good); } .ag-c.late i { background: var(--bad); }
+  .ag-c.today { border-color: var(--accent); } .ag-c.sel { background: var(--accent-soft); border-color: var(--accent); }
+  .ag-leg { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); } .ag-leg span { display: inline-flex; align-items: center; gap: 5px; }
+  .ag-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; display: inline-block; } .ag-dot.done { background: var(--good); } .ag-dot.late { background: var(--bad); }
+  .ag-list, .inv-list { display: flex; flex-direction: column; gap: 6px; }
+  .ag-row, .inv-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--raised); }
+  .ag-t, .inv-t { flex: 1; min-width: 0; } .ag-t b, .inv-t b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ag-t small, .inv-t small { color: var(--muted); font-size: 11.5px; }
+  .ag-row em, .inv-row em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; } .ag-row em.ok { color: var(--good); } .ag-row em.bad { color: var(--bad); font-weight: 600; }
+  .inv-big { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+  .inv-prog, .inv-bar { height: 8px; border-radius: 999px; background: var(--raised); overflow: hidden; margin: 6px 0 4px; }
+  .inv-prog i, .inv-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c55e, #2f6bff); }
+  .inv-cam { justify-content: center; padding: 13px; font-size: 15px; cursor: pointer; }
+  .inv-find { display: flex; gap: 6px; } .inv-find .ctl { flex: 1; font-size: 16px; }
+  .inv-row .btn { padding: 5px 12px; font-size: 12.5px; flex: none; } .inv-row.ok { opacity: .85; }
+  .inv-place { display: grid; grid-template-columns: minmax(0, 1fr) 90px; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+  .inv-place b { display: block; font-size: 13.5px; } .inv-place small { color: var(--muted); font-size: 11.5px; } .inv-place .inv-bar { margin: 0; }
+  .inv-photo { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-2); } .inv-photo img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+  .inv-done { margin-top: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); border-left: 3px solid var(--good); background: var(--surface); }
+  .inv-done.undone { border-left-color: var(--muted); opacity: .6; }
+  .tag-photo { width: 120px; max-width: 100%; border-radius: 12px; margin-bottom: 4px; }
+  .pickable { cursor: pointer; } .heat th.pickable:hover, li.pickable:hover .rk-name { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 760px) { #agendaDlg[open], #invDlg[open] { width: 100%; } .home-grid { gap: 8px; } .home-card { padding: 11px 11px 12px; } .home-hi h2 { font-size: 22px; } .home { gap: 16px; justify-content: flex-start; padding-top: 22px; } }
 </style>
 
 <div class="app">
@@ -1232,6 +1275,18 @@
   </div>
   <div class="imp-body" id="cardDlgBody"></div>
   <div class="imp-foot"><button class="btn danger" type="button" data-cact="delete" id="cardDlgDel">Remover cartão</button><span class="grow"></span><button class="btn" type="button" data-cact="cancel">Cancelar</button><button class="btn primary" type="button" data-cact="save" id="cardDlgSave">Adicionar</button></div>
+</dialog>
+<dialog class="imp builder" id="agendaDlg" aria-labelledby="agendaTitle">
+  <div class="imp-head"><h2 id="agendaTitle">📆 Agenda de preventivas</h2>
+    <button class="icon-btn" type="button" data-ag="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="imp-body" id="agendaBody"></div>
+</dialog>
+<dialog class="imp builder" id="invDlg" aria-labelledby="invTitle">
+  <div class="imp-head"><h2 id="invTitle">Conferir inventário</h2>
+    <button class="icon-btn" type="button" data-inv="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="imp-body" id="invBody"></div>
 </dialog>
 <div class="drag-veil" id="dragVeil" hidden>Solte o arquivo para importar</div>
 <div class="toast" id="toast" hidden></div>
@@ -2254,7 +2309,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (C.abertura != null) add("Rotina", "Resumo da semana", "resumo da semana");
       if (C.equip != null || C.nomeEquip != null) add("Rotina", "Ficha de um equipamento", "ficha do equipamento");
       add("Rotina", "Conferir os dados (datas, O.S. repetidas)", "conferir planilha");
-      add("Rotina", "Imprimir o painel / PDF", "imprimir painel"); }
+      add("Rotina", "Imprimir o painel / PDF", "imprimir painel");
+      if (C.tipo != null && (C.equip != null || C.nomeEquip != null)) add("Rotina", "Equipamentos críticos", "equipamentos críticos");
+      if (C.tipo != null && (C.prevista != null || C.abertura != null)) add("Rotina", "Agenda de preventivas", "agenda");
+      if (C.equip != null || C.nomeEquip != null) { add("Rotina", "Conferir inventário", "conferir inventário"); add("Rotina", "Foto da etiqueta", "foto da etiqueta"); } }
     // Análises
     add("Análises", "Resumo da planilha", "resumo"); add("Análises", "Como cada coluna é calculada", "verificar");
     nc.slice(0, 3).forEach(n => { add("Análises", `Maior ${nm(n)}`, `maior ${nm(n)}`); add("Análises", `Média de ${nm(n)}`, `média de ${nm(n)}`); if (!isAvgCol(sh, n)) add("Análises", `Somar ${nm(n)}`, `somar ${nm(n)}`); });
@@ -2787,7 +2845,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       const a = aggs[0], max = Math.max(...labels.map(l => a.get(l) || 0), 1), tot = labels.reduce((s, l) => s + (a.get(l) || 0), 0) || 1;
       const count = c.values[0] < 0;
       el.innerHTML = labels.length ? labels.map((l, i) => { const v = a.get(l) || 0; return `
-        <li><span class="rk-pos">${i + 1}</span><span class="rk-name" title="${esc(l)}">${esc(l)}</span>
+        <li class="pickable" data-pick="${esc(l)}" data-pickc="${c.id}"><span class="rk-pos">${i + 1}</span><span class="rk-name" title="${esc(l)}">${esc(l)}</span>
         <span class="rk-bar"><i style="width:${Math.max(2, v / max * 100)}%"></i></span>
         <span class="rk-val">${esc(fmt(v))}${count ? `<small>${nfNum.format(Math.round(v / tot * 1000) / 10)}%</small>` : ""}</span></li>`; }).join("") : `<li class="empty">Sem dados para mostrar.</li>`;
       return;
@@ -2823,6 +2881,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       options: {
         responsive: true, maintainAspectRatio: false,
         indexAxis: horizontal ? "y" : "x",
+        onClick: (ev, els, ch) => { const pts = ch.getElementsAtEventForMode(ev, round ? "nearest" : "index", { intersect: round, axis: horizontal ? "y" : "x" }, false); if (pts.length) { const l = labels[pts[0].index]; setTimeout(() => chartPick(sh, c, l), 0); } },
+        onHover: (ev, els) => { if (ev.native?.target) ev.native.target.style.cursor = els.length ? "pointer" : ""; },
         layout: { padding: { right: horizontal && showLabels ? Math.max(56, 12 + 7 * Math.max(...datasets[0].data.map(v => fmt(v).length))) : 8, top: !horizontal && showLabels ? 20 : 4 } },
         interaction: { mode: round ? "nearest" : "index", intersect: round, axis: horizontal ? "y" : "x" },
         cutout: round ? "64%" : undefined,
@@ -4015,6 +4075,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (sh && (m = n.match(/^(?:abrir|usar|mostrar|aplicar|ir para)\s+(?:a\s+)?visao\s+(.+)$/))) { const v = viewsOf(sh).find(x => norm(x.name) === m[1].trim()) || viewsOf(sh).find(x => norm(x.name).includes(m[1].trim())); if (!v) return say(`Não achei a visão “${esc(m[1])}”. Digite ${code("visões")} para ver as salvas.`, "bot", "err"); applyView(v.id); return say(`Visão <b>★ ${esc(v.name)}</b>: ${esc(filterLabel(sh))}.`); }
     if (/^(capa|inicio|tela inicial|abertura)$/.test(n)) { showCover(); return say("Abri a capa."); }
     if (!nested && (qFicha(raw) || qSemana(raw) || qConferir(raw))) return;
+    if (!nested && /^((ranking|lista) (de |dos )?)?(equipamentos? )?(mais )?criticos?$|^quais (sao )?os equipamentos (mais )?criticos\??$|^ranking (de |dos )?equipamentos$/.test(n)) return criticosShow(sh);
+    if (!nested && /^(abrir |ver |mostrar )?(a )?(agenda|calendario)( de| das)?( preventivas?| calibrac(oes|ao)| manutenc(oes|ao))?( e calibrac(oes|ao))?$/.test(n)) { if (agendaOpen(sh)) say("Abri a agenda de preventivas e calibrações."); return; }
+    if (!nested && /^(conferir|abrir|fazer|ver) (o )?inventario$|^inventario$/.test(n)) { if (invOpen()) say("Abri a conferência do inventário."); return; }
+    if (!nested && /^(foto|fotografar|ler|escanear) (da |a )?etiqueta$/.test(n)) return fotoEtiqueta();
+    if (!nested && (m = raw.match(/^(?:marque|marcar|marca)\s+(?:o\s+|a\s+)?(.+?)\s+como\s+encontrad[oa]$|^encontrei\s+(?:o\s+|a\s+)?(.+)$/i))) {
+      if (!state.inv || !state.sheets.some(x => x.id === state.inv.sheetId)) { const ps = invPickSheet(); if (!ps) return say("Importe a lista de equipamentos para conferir o inventário.", "bot", "err"); state.inv = { sheetId: ps.id, found: {}, start: Date.now() }; }
+      const term = (m[1] || m[2]).trim(), { I, hit } = invFind(term);
+      if (!hit.length) return say(`Não achei “${esc(term)}” na lista de <b>${esc(I.sh.name)}</b>.`, "bot", "err");
+      if (hit.length > 1) return say(`Achei ${hit.length} equipamentos com “${esc(term)}”. Qual deles?<div class="q-acts">${hit.slice(0, 10).map(it => `<button type="button" class="linkbtn" data-run="marque ${esc(it.k)} como encontrado">${esc(it.k)}${it.name ? ` · ${esc(it.name.slice(0, 30))}` : ""}</button>`).join("")}</div>`);
+      const it = hit[0]; invMark(it.k); const I2 = invItems(), ok = I2.items.filter(x => x.f).length;
+      return say(`✅ Marquei <b>${esc(it.k)}</b> como encontrado.<div class="inv-done"><b>Marcado como encontrado</b><dl class="ficha-dl"><dt>Equipamento</dt><dd>${esc(it.name || it.k)}${it.name ? ` · ${esc(it.k)}` : ""}</dd>${it.place ? `<dt>${esc(I2.place || "Setor")}</dt><dd>${esc(it.place)}</dd>` : ""}<dt>Inventário</dt><dd>${nfNum.format(ok)} de ${nfNum.format(I2.items.length)} conferidos</dd></dl><div class="q-acts"><button type="button" class="btn" data-act="inventario">Abrir inventário</button><button type="button" class="btn" data-act="invChatUndo" data-k="${esc(it.k)}">↩ Desfazer</button></div></div>`);
+    }
     if (!nested && /^(hoje|atencao( de)? hoje|o que (tem|ha) (pra|para) hoje|agenda (de )?hoje|meu dia)\??$/.test(n)) return hojeShow(sh);
     if (sh && /^(mostrar|ver|ligar|voltar|exibir|abrir) (os )?(velocimetros|indicadores do mes)$/.test(n)) { if (state.gaugeHide) delete state.gaugeHide[sh.id]; goto("painel"); return say(gaugeData(sh)?.items.length ? "Velocímetros dos indicadores do mês no alto do painel." : "Não consegui calcular os indicadores com esta planilha. Confira as colunas em <b>Relatório</b> → Preencher automaticamente.", "bot", gaugeData(sh)?.items.length ? "" : "err"); }
     if (sh && /^(esconder|ocultar|tirar|desligar) (os )?(velocimetros|indicadores do mes)$/.test(n)) { state.gaugeHide = { ...(state.gaugeHide || {}), [sh.id]: true }; render(); return say(`Escondi os velocímetros. Para voltar: ${code("mostrar velocímetros")}.`); }
@@ -5911,7 +5983,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return `<td style="background:rgba(${r},${g},${b},${a.toFixed(2)})${a > 0.55 ? ";color:#fff" : ""}" title="${esc(H.fmt(v))}">${esc(H.fmt(v))}</td>`;
     };
     return `<div class="heat-wrap"><table class="heat"><thead><tr><th>${esc(H.catName)}</th>${H.cols.map(k => `<th>${esc(k)}</th>`).join("")}${H.avg ? "" : "<th>Total</th>"}</tr></thead>
-      <tbody>${H.lines.map(l => `<tr><th title="${esc(l.name)}">${esc(l.name)}</th>${l.vals.map(cell).join("")}${H.avg ? "" : `<td class="htot">${esc(H.fmt(l.tot))}</td>`}</tr>`).join("")}</tbody>
+      <tbody>${H.lines.map(l => `<tr><th title="${esc(l.name)}" class="pickable" data-pick="${esc(l.name)}" data-pickc="${c.id}">${esc(l.name)}</th>${l.vals.map(cell).join("")}${H.avg ? "" : `<td class="htot">${esc(H.fmt(l.tot))}</td>`}</tr>`).join("")}</tbody>
       ${H.avg ? "" : `<tfoot><tr><th>Total</th>${H.colTot.map(v => `<td class="htot">${esc(H.fmt(v))}</td>`).join("")}<td class="htot">${esc(H.fmt(H.lines.reduce((s, l) => s + l.tot, 0)))}</td></tr></tfoot>`}</table></div>
       <div class="heat-legend"><span>menos</span><i style="background:linear-gradient(90deg, rgba(${r},${g},${b},.1), rgba(${r},${g},${b},.95))"></i><span>mais</span></div>`;
   }
@@ -7681,6 +7753,8 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
     ["📥", "Importar planilha", "Excel, CSV ou PDF exportado do sistema", 'data-act="import"'],
     ["📊", "Resumo da semana", "O que abriu, fechou e atrasou", 'data-run="resumo da semana"'],
     ["🔎", "Ficha do equipamento", "Histórico, MTBF e custo pela etiqueta", 'data-act="ficha"'],
+    ["📆", "Agenda", "Preventivas e calibrações do mês", 'data-act="agenda"'],
+    ["✅", "Conferir inventário", "Marque o que foi encontrado", 'data-act="inventario"'],
   ];
   function renderHome() {
     const el = $("#home"); if (!el || !state) return;
@@ -7732,9 +7806,287 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
       }).join("");
       return `<div class="hj-sec">${esc(x.t)} · ${nfNum.format(n)}</div>${rows}<button type="button" class="linkbtn hj-more" data-att="${x.k}">Ver ${x.rows.length > 3 ? `as ${nfNum.format(x.rows.length)}` : "em tabela"}</button>`;
     }).join("");
-    return say(`<div class="hj"><div class="hj-title">Hoje <small>${fmtDMY(new Date())}</small></div>${secs}</div>`);
+    const AG = agendaHoje(), agHtml = !AG ? "" : `<div class="hj-sec">Preventivas e calibrações de hoje · ${nfNum.format(AG.items.length)}</div>${AG.items.length ? AG.items.slice(0, 3).map(x => { const r = AG.sh.rows[x.i], Cc = AG.A.C; return `<div class="hj-row"><span>${esc(String(r[Cc.nomeEquip ?? Cc.equip] ?? "—"))}</span><em>${esc(String(r[Cc.tipo] ?? ""))}</em></div>`; }).join("") : '<div class="hj-row zero"><span>Nada programado para hoje ✅</span></div>'}<button type="button" class="linkbtn hj-more" data-act="agenda">Abrir a agenda</button>`;
+    return say(`<div class="hj"><div class="hj-title">Hoje <small>${fmtDMY(new Date())}</small></div>${agHtml}${secs}</div>`);
   }
   $("#cfgDlg").addEventListener("input", e => { if (e.target.id === "cfgNome") { try { localStorage.setItem(NOME_KEY, e.target.value.trim()); } catch {} renderHome(); } });
+
+  /* =====================================================================
+     Gestão: equipamentos críticos, agenda de preventivas, inventário, foto da etiqueta e filtro pelo gráfico
+     ===================================================================== */
+  const xCache = new Map(); let xSeq = 0;
+  // Guarda uma tabela pronta para o botão "Excel" (data-xls).
+  const xlsBtn = (name, aoa, label = "Excel") => { const id = "x" + ++xSeq; xCache.set(id, { name, aoa }); if (xCache.size > 60) xCache.delete(xCache.keys().next().value); return `<button type="button" class="linkbtn" data-xls="${id}">${esc(label)}</button>`; };
+  function xlsSave(id) {
+    const x = xCache.get(id); if (!x) return say("Essa tabela é antiga. Peça de novo para eu recalcular.");
+    if (!window.XLSX) return say("A biblioteca de Excel não carregou.", "bot", "err");
+    const ws = XLSX.utils.aoa_to_sheet(x.aoa); ws["!cols"] = x.aoa[0].map(() => ({ wch: 18 }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, x.name.slice(0, 31));
+    return saveFile(`${x.name}.xlsx`, new Blob([XLSX.write(wb, { type: "array", bookType: "xlsx" })]));
+  }
+  const corrRegex = () => { try { return new RegExp(state.ra?.auto?.palavras?.corr || "corretiv", "i"); } catch { return /corretiv/i; } };
+  const placeColOf = sh => sh.columns.findIndex((c, i) => Q_PLACE.test(norm(c)) && !numericCols(sh).includes(i));
+  const costColOf = sh => sh.columns.findIndex((c, i) => isMoney(sh, i) && /custo|valor|total|gasto|preco/.test(norm(c)));
+
+  // ---------- Ranking de equipamentos críticos ----------
+  function criticosData(sh) {
+    const C = raDetect(sh), keyCol = C.equip ?? C.nomeEquip, nameCol = C.nomeEquip ?? C.equip;
+    if (keyCol == null || C.tipo == null) return null;
+    const corrRe = corrRegex(), money = costColOf(sh), place = placeColOf(sh), G = new Map();
+    const rows = sh.id === state.activeSheet ? filteredRows(sh) : sh.rows.map((_, i) => i);
+    rows.forEach(i => {
+      const r = sh.rows[i], k = String(r[keyCol] ?? "").trim(); if (!k) return;
+      const sit = norm(C.situacao != null ? r[C.situacao] : ""); if (/cancel/.test(sit)) return;
+      const g = G.get(k) || G.set(k, { k, name: String(r[nameCol] ?? "").trim(), place: place >= 0 ? String(r[place] ?? "").trim() : "", rows: [], corr: 0, down: 0, cost: 0, open: 0, dates: [] }).get(k);
+      g.rows.push(i);
+      const ab = raDate(C.abertura != null ? r[C.abertura] : ""), fe = raDate(C.fechamento != null ? r[C.fechamento] : "");
+      if (money >= 0) g.cost += Number(cellValue(sh, i, money).v) || 0;
+      if (!fe && !CLOSED_RE.test(sit)) g.open++;
+      if (!corrRe.test(norm(r[C.tipo]))) return;
+      g.corr++; if (ab) g.dates.push(+ab);
+      if (ab && fe && fe >= ab) g.down += (fe - ab) / 36e5;
+    });
+    const list = [...G.values()].filter(g => g.corr > 0);
+    if (!list.length) return { C, list: [], money };
+    list.forEach(g => { g.dates.sort((a, b) => a - b); g.mtbf = g.dates.length >= 2 ? (g.dates[g.dates.length - 1] - g.dates[0]) / 864e5 / (g.dates.length - 1) : null; });
+    const max = k => Math.max(...list.map(g => g[k] || 0), 1e-9);
+    const mC = max("corr"), mD = max("down"), mK = max("cost"), mts = list.filter(g => g.mtbf != null).map(g => g.mtbf), mM = Math.max(...mts, 1);
+    const W = money >= 0 ? { corr: .35, down: .25, mtbf: .25, cost: .15 } : { corr: .4, down: .3, mtbf: .3, cost: 0 };
+    list.forEach(g => {
+      const mt = g.mtbf == null ? 0 : 1 - Math.min(g.mtbf, mM) / mM * .9; // falha a cada poucos dias = pior
+      g.score = Math.round(10 * (W.corr * g.corr / mC + W.down * g.down / mD + W.mtbf * mt + W.cost * g.cost / mK) * 10) / 10;
+    });
+    list.sort((a, b) => b.score - a.score || b.corr - a.corr);
+    return { C, list, money };
+  }
+  function criticosShow(sh) {
+    sh = sh && (raDetect(sh).tipo != null ? sh : null) || equipSheet();
+    const D = sh && criticosData(sh);
+    if (!D) return say("Para o ranking, preciso de uma planilha de O.S. com o equipamento (patrimônio, TAG ou nome) e o tipo de serviço (corretiva, preventiva...).", "bot", "err");
+    if (!D.list.length) return say(`Não achei corretivas em <b>${esc(sh.name)}</b>${filterOn(sh) ? " com os filtros de agora" : ""}.`, "bot", "err");
+    const top = D.list.slice(0, 10), lvl = s => s >= 7 ? "bad" : s >= 4 ? "warn" : "ok";
+    const aoa = [["Posição", "Equipamento", "Nome", "Setor", "Nota (0 a 10)", "Corretivas", "Tempo médio entre falhas (dias)", "Tempo parado (h)", ...(D.money >= 0 ? [sh.columns[D.money]] : []), "O.S. abertas"],
+      ...D.list.map((g, i) => [i + 1, g.k, g.name, g.place, g.score, g.corr, g.mtbf == null ? "" : Math.round(g.mtbf), Math.round(g.down), ...(D.money >= 0 ? [Math.round(g.cost * 100) / 100] : []), g.open])];
+    openAssist();
+    say(`<div class="crit"><b class="ficha-t">🚨 Equipamentos críticos</b><div class="q-crit">${nfNum.format(D.list.length)} equipamentos com corretiva em ${esc(sh.name)}${filterOn(sh) ? " (com os filtros)" : ""}. A nota junta: corretivas, tempo parado, tempo entre falhas${D.money >= 0 ? " e custo" : ""}.</div>
+      <ol class="crit-list">${top.map(g => `<li><button type="button" class="crit-row" data-run="ficha ${esc(g.k)}"><span class="crit-n ${lvl(g.score)}">${nfNum.format(g.score)}</span><span class="crit-name"><b>${esc(g.name && g.name !== g.k ? g.name : g.k)}</b><small>${esc([g.name && g.name !== g.k ? g.k : "", g.place].filter(Boolean).join(" · "))}</small></span><span class="crit-m">${nfNum.format(g.corr)} corr.${g.mtbf != null ? ` · falha a cada ${nfNum.format(Math.round(g.mtbf))} d` : ""}${g.down ? ` · ${fmtDur(g.down)} parado` : ""}${D.money >= 0 && g.cost ? ` · ${nfBRLCompact.format(g.cost)}` : ""}</span></button></li>`).join("")}</ol>
+      <div class="q-acts">${xlsBtn("equipamentos criticos", aoa, "Excel com todos")}</div><div class="q-crit">Toque num equipamento para abrir a ficha.</div></div>`);
+  }
+
+  // ---------- Agenda de preventivas e calibrações ----------
+  const PLAN_RE = /preventiv|calibra|seguranca eletrica|ronda|qualifica|inspec|teste de seguranca/;
+  const MESES_LONGOS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  const dayKey = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  function agendaData(sh) {
+    const C = raDetect(sh); if (C.tipo == null || (C.prevista == null && C.abertura == null)) return null;
+    const dCol = C.prevista ?? C.abertura, today = dayKey(new Date()), out = [];
+    sh.rows.forEach((r, i) => {
+      const tipo = norm(r[C.tipo]); if (!PLAN_RE.test(tipo)) return;
+      const sit = norm(C.situacao != null ? r[C.situacao] : ""); if (/cancel/.test(sit)) return;
+      const d = raDate(r[dCol]); if (!d) return;
+      const done = !!raDate(C.fechamento != null ? r[C.fechamento] : "") || CLOSED_RE.test(sit), k = dayKey(d);
+      out.push({ i, d, k, kind: /calibra/.test(tipo) ? "cal" : /preventiv/.test(tipo) ? "prev" : "out", done, late: !done && k < today });
+    });
+    return { C, dCol, items: out };
+  }
+  let agSt = { y: 0, m: 0, day: 0, kind: "all", sh: "" };
+  function agendaOpen(sh) {
+    sh = sh && agendaData(sh) ? sh : state.sheets.find(s => agendaData(s)?.items.length);
+    if (!sh) return say("Para a agenda, preciso de uma planilha de O.S. com o tipo de serviço (preventiva, calibração...) e a data programada.", "bot", "err");
+    const A = agendaData(sh), now = new Date(), nk = now.getFullYear() * 12 + now.getMonth();
+    const months = [...new Set(A.items.map(x => x.d.getFullYear() * 12 + x.d.getMonth()))].sort((a, b) => a - b);
+    const pick = months.includes(nk) || !months.length ? nk : (months.filter(m => m <= nk).pop() ?? months[0]);
+    agSt = { y: Math.floor(pick / 12), m: pick % 12, day: 0, kind: "all", sh: sh.id };
+    agendaRender();
+    const d = $("#agendaDlg"); try { d.showModal(); } catch { d.setAttribute("open", ""); }
+    return true;
+  }
+  function agendaRender() {
+    const sh = state.sheets.find(s => s.id === agSt.sh), A = sh && agendaData(sh), el = $("#agendaBody"); if (!A || !el) return;
+    const inKind = x => agSt.kind === "all" || x.kind === agSt.kind;
+    const month = A.items.filter(x => x.d.getFullYear() === agSt.y && x.d.getMonth() === agSt.m && inKind(x));
+    const byDay = new Map(); month.forEach(x => (byDay.get(x.d.getDate()) || byDay.set(x.d.getDate(), []).get(x.d.getDate())).push(x));
+    const first = new Date(agSt.y, agSt.m, 1), days = new Date(agSt.y, agSt.m + 1, 0).getDate(), tk = dayKey(new Date());
+    const n = { all: month.length, done: month.filter(x => x.done).length, late: month.filter(x => x.late).length };
+    const cells = [...Array(first.getDay()).fill(`<span class="ag-c empty"></span>`), ...Array.from({ length: days }, (_, j) => {
+      const dd = j + 1, l = byDay.get(dd) || [], k = agSt.y * 10000 + (agSt.m + 1) * 100 + dd;
+      const st = !l.length ? "" : l.some(x => x.late) ? "late" : l.every(x => x.done) ? "done" : "plan";
+      return `<button type="button" class="ag-c ${st}${k === tk ? " today" : ""}${agSt.day === dd ? " sel" : ""}" data-agday="${dd}" ${l.length ? "" : "disabled"}><b>${dd}</b>${l.length ? `<i>${l.length}</i>` : ""}</button>`;
+    })].join("");
+    const C = A.C, place = placeColOf(sh), nameCol = C.nomeEquip ?? C.equip;
+    const list = (agSt.day ? byDay.get(agSt.day) || [] : month.filter(x => !x.done)).sort((a, b) => a.k - b.k);
+    const row = x => { const r = sh.rows[x.i], eq = String(r[C.equip ?? nameCol] ?? "").trim(), nm = String(r[nameCol] ?? "").trim();
+      return `<div class="ag-row"><span class="ag-dot ${x.done ? "done" : x.late ? "late" : "plan"}"></span><span class="ag-t"><b>${esc(nm || eq || "—")}</b><small>${esc([fmtDMY(x.d), String(r[C.tipo] ?? ""), place >= 0 ? String(r[place] ?? "") : "", C.os != null ? "O.S. " + String(r[C.os] ?? "") : ""].filter(s => s && s !== "O.S. ").join(" · "))}</small></span><em class="${x.done ? "ok" : x.late ? "bad" : ""}">${x.done ? "Feita" : x.late ? "Atrasada" : "Programada"}</em>${eq ? `<button type="button" class="linkbtn" data-run="ficha ${esc(eq)}" data-agclose="1">Ficha</button>` : ""}</div>`; };
+    const aoa = [["Data", "Equipamento", "Tipo", "Setor", "O.S.", "Situação"], ...month.sort((a, b) => a.k - b.k).map(x => { const r = sh.rows[x.i]; return [fmtDMY(x.d), String(r[nameCol] ?? r[C.equip] ?? ""), String(r[C.tipo] ?? ""), place >= 0 ? String(r[place] ?? "") : "", C.os != null ? String(r[C.os] ?? "") : "", x.done ? "Feita" : x.late ? "Atrasada" : "Programada"]; })];
+    el.innerHTML = `
+      <div class="ag-head"><button type="button" class="icon-btn" data-agmove="-1" aria-label="Mês anterior">‹</button><h3>${MESES_LONGOS[agSt.m]} ${agSt.y}</h3><button type="button" class="icon-btn" data-agmove="1" aria-label="Próximo mês">›</button><button type="button" class="btn" data-agmove="0">Hoje</button></div>
+      <div class="ag-sum"><span><b>${nfNum.format(n.all)}</b> programadas</span><span class="ok"><b>${nfNum.format(n.done)}</b> feitas</span><span class="bad"><b>${nfNum.format(n.late)}</b> atrasadas</span><span><b>${nfNum.format(n.all - n.done - n.late)}</b> a fazer</span></div>
+      <div class="seg" role="group" aria-label="Tipo">${[["all", "Todas"], ["prev", "Preventivas"], ["cal", "Calibrações"], ["out", "Outras"]].map(([k, l]) => `<button type="button" data-agkind="${k}" aria-pressed="${agSt.kind === k}">${l}</button>`).join("")}</div>
+      <div class="ag-grid">${["D", "S", "T", "Q", "Q", "S", "S"].map(w => `<span class="ag-w">${w}</span>`).join("")}${cells}</div>
+      <div class="ag-leg"><span><i class="ag-dot plan"></i>Programada</span><span><i class="ag-dot done"></i>Feita</span><span><i class="ag-dot late"></i>Atrasada</span></div>
+      <div class="hj-sec">${agSt.day ? `Dia ${agSt.day}` : "A fazer neste mês"} · ${nfNum.format(list.length)}</div>
+      <div class="ag-list">${list.slice(0, 60).map(row).join("") || `<div class="hj-row zero"><span>${agSt.day ? "Nada neste dia." : "Tudo feito neste mês ✅"}</span></div>`}${list.length > 60 ? `<small class="q-crit">Mostrando 60 de ${nfNum.format(list.length)}. Use o Excel para ver todas.</small>` : ""}</div>
+      <div class="q-crit">Planilha: <b>${esc(sh.name)}</b> · data usada: ${esc(sh.columns[A.dCol])} · ${xlsBtn(`agenda ${MESES_LONGOS[agSt.m].toLowerCase()} ${agSt.y}`, aoa, "Excel do mês")}</div>`;
+  }
+  $("#agendaDlg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.agmove != null) { const v = +b.dataset.agmove; if (v) { const t = agSt.y * 12 + agSt.m + v; agSt.y = Math.floor(t / 12); agSt.m = t % 12; } else { const d = new Date(); agSt.y = d.getFullYear(); agSt.m = d.getMonth(); } agSt.day = 0; agendaRender(); return; }
+    if (b.dataset.agday) { agSt.day = agSt.day === +b.dataset.agday ? 0 : +b.dataset.agday; agendaRender(); return; }
+    if (b.dataset.agkind) { agSt.kind = b.dataset.agkind; agSt.day = 0; agendaRender(); return; }
+    if (b.dataset.agclose || b.dataset.ag === "close") $("#agendaDlg").close();
+  });
+  // Itens da agenda para o "Hoje"
+  function agendaHoje() {
+    const sh = state.sheets.find(s => agendaData(s)?.items.length); if (!sh) return null;
+    const A = agendaData(sh), tk = dayKey(new Date());
+    return { sh, A, items: A.items.filter(x => x.k === tk && !x.done) };
+  }
+
+  // ---------- Conferir inventário ----------
+  function invSheets() { return state.sheets.filter(s => { const C = raDetect(s); return C.equip != null || C.nomeEquip != null; }); }
+  function invPickSheet() {
+    const L = invSheets(); if (!L.length) return null;
+    // Prefere uma lista de equipamentos (uma linha por patrimônio) a uma lista de O.S.
+    const uniq = s => { const C = raDetect(s), k = C.equip ?? C.nomeEquip, v = s.rows.map(r => String(r[k] ?? "").trim()).filter(Boolean); return v.length ? new Set(v).size / v.length : 0; };
+    return L.map(s => [s, uniq(s) - (raDetect(s).abertura != null ? .3 : 0)]).sort((a, b) => b[1] - a[1])[0][0];
+  }
+  function invItems() {
+    const inv = state.inv, sh = inv && state.sheets.find(s => s.id === inv.sheetId); if (!sh) return null;
+    const C = raDetect(sh), keyCol = C.equip ?? C.nomeEquip, nameCol = C.nomeEquip ?? C.equip, place = placeColOf(sh), M = new Map();
+    sh.rows.forEach(r => { const k = String(r[keyCol] ?? "").trim(); if (!k) return; const it = M.get(k) || M.set(k, { k, name: String(r[nameCol] ?? "").trim(), places: new Map() }).get(k); if (place >= 0) { const p = String(r[place] ?? "").trim() || "(sem setor)"; it.places.set(p, (it.places.get(p) || 0) + 1); } });
+    const items = [...M.values()].map(it => ({ k: it.k, name: it.name !== it.k ? it.name : "", place: [...it.places].sort((a, b) => b[1] - a[1])[0]?.[0] || "", f: inv.found[it.k] || null }));
+    return { sh, items, place: place >= 0 ? sh.columns[place] : "" };
+  }
+  let invSt = { tab: "pend", q: "", place: "", photo: "" };
+  function invOpen() {
+    if (!state.inv || !state.sheets.some(s => s.id === state.inv.sheetId)) { const sh = invPickSheet(); if (!sh) return say("Para conferir o inventário, importe a lista de equipamentos (com patrimônio ou TAG e, se tiver, o setor). Também serve a planilha de O.S.", "bot", "err"); state.inv = { sheetId: sh.id, found: {}, start: Date.now() }; save(); }
+    invSt = { tab: "pend", q: "", place: "", photo: "" };
+    invRender();
+    const d = $("#invDlg"); try { d.showModal(); } catch { d.setAttribute("open", ""); }
+    return true;
+  }
+  function invFind(term) {
+    const I = invItems(); if (!I) return { I, hit: [] };
+    const t = norm(term).replace(/^(n|no|numero|tag|patrimonio|pat)\.?\s*/, "").trim(); if (!t) return { I, hit: [] };
+    const z = s => norm(s).replace(/^0+/, "");
+    const exact = I.items.filter(it => norm(it.k) === t || z(it.k) === z(t));
+    return { I, hit: exact.length ? exact : I.items.filter(it => norm(`${it.k} ${it.name}`).includes(t)) };
+  }
+  function invMark(k, on = true) {
+    if (!state.inv) return;
+    if (on) state.inv.found[k] = { t: Date.now() }; else delete state.inv.found[k];
+    save();
+  }
+  function invRender() {
+    const I = invItems(), el = $("#invBody"); if (!el) return;
+    if (!I) { el.innerHTML = `<p class="lead">Importe a lista de equipamentos para começar.</p>`; return; }
+    const tot = I.items.length, ok = I.items.filter(x => x.f).length, pct = tot ? ok / tot * 100 : 0, q = norm(invSt.q);
+    const match = it => !q || norm(`${it.k} ${it.name} ${it.place}`).includes(q);
+    const row = (it, btn) => `<div class="inv-row${it.f ? " ok" : ""}"><span class="inv-t"><b>${esc(it.name ? `${it.name}` : it.k)}</b><small>${esc([it.name ? it.k : "", it.f ? `conferido ${fmtDMY(new Date(it.f.t))} ${hhmm(it.f.t)}` : ""].filter(Boolean).join(" · "))}</small></span><em>${esc(it.place)}</em>${btn}</div>`;
+    let body = "";
+    if (invSt.tab === "setor") {
+      const P = new Map(); I.items.forEach(it => { const p = it.place || "(sem setor)"; const x = P.get(p) || P.set(p, { p, n: 0, ok: 0 }).get(p); x.n++; if (it.f) x.ok++; });
+      body = [...P.values()].sort((a, b) => (a.ok / a.n) - (b.ok / b.n) || b.n - a.n).map(x => `<button type="button" class="inv-place" data-invplace="${esc(x.p)}"><span><b>${esc(x.p)}</b><small>${nfNum.format(x.ok)} de ${nfNum.format(x.n)} conferidos</small></span><span class="inv-bar"><i style="width:${x.n ? x.ok / x.n * 100 : 0}%"></i></span></button>`).join("");
+    } else {
+      const L = invSt.tab === "ult" ? I.items.filter(x => x.f && match(x)).sort((a, b) => b.f.t - a.f.t)
+        : I.items.filter(x => !x.f && match(x) && (!invSt.place || (x.place || "(sem setor)") === invSt.place)).sort((a, b) => (a.place || "").localeCompare(b.place || "") || a.k.localeCompare(b.k));
+      const lim = 40;
+      body = (invSt.place && invSt.tab === "pend" ? `<div class="fchips"><span class="fchip">${esc(I.place || "Setor")}: <b>${esc(invSt.place)}</b><button type="button" data-invplace="" aria-label="Tirar filtro">×</button></span></div>` : "")
+        + (L.slice(0, lim).map(it => row(it, invSt.tab === "ult" ? `<button type="button" class="btn" data-invundo="${esc(it.k)}">↩ Desfazer</button>` : `<button type="button" class="btn primary" data-invok="${esc(it.k)}">Encontrado</button>`)).join("")
+        || `<div class="hj-row zero"><span>${invSt.tab === "ult" ? "Nenhum equipamento conferido ainda." : q ? "Nada com esse texto entre os pendentes." : "Todos conferidos ✅"}</span></div>`)
+        + (L.length > lim ? `<small class="q-crit">Mostrando os primeiros ${lim} de ${nfNum.format(L.length)}. Digite para achar.</small>` : "");
+    }
+    const aoa = [["Patrimônio/TAG", "Equipamento", I.place || "Setor", "Situação", "Conferido em"], ...I.items.map(it => [it.k, it.name, it.place, it.f ? "Encontrado" : "Pendente", it.f ? `${fmtDMY(new Date(it.f.t))} ${hhmm(it.f.t)}` : ""])];
+    el.innerHTML = `
+      <div class="inv-top"><div class="inv-big">${nfNum.format(ok)} de ${nfNum.format(tot)} conferidos</div>
+        <div class="inv-prog"><i style="width:${pct}%"></i></div>
+        <div class="q-crit">Planilha: <b>${esc(I.sh.name)}</b> · ${nfNum.format(tot - ok)} pendentes</div></div>
+      <label class="btn primary inv-cam">📷 Fotografar etiqueta<input type="file" id="invPhoto" accept="image/*" capture="environment" hidden></label>
+      ${invSt.photo ? `<div class="inv-photo"><img src="${invSt.photo}" alt="Foto da etiqueta"><span>${esc(invSt.photoMsg || "")}</span></div>` : ""}
+      <form class="inv-find" id="invForm"><input class="ctl" id="invCode" placeholder="Etiqueta ou nome" autocomplete="off" autocapitalize="characters" enterkeyhint="done" value="${esc(invSt.q)}"><button class="btn" type="submit">Marcar</button></form>
+      <div class="seg" role="group" aria-label="Lista">${[["pend", "Pendentes"], ["setor", I.place ? `Por ${I.place.toLowerCase()}` : "Por setor"], ["ult", "Últimas marcações"]].map(([k, l]) => `<button type="button" data-invtab="${k}" aria-pressed="${invSt.tab === k}">${esc(l)}</button>`).join("")}</div>
+      <div class="inv-list">${body}</div>
+      <div class="row"><button type="button" class="btn" data-invact="restart">↻ Recomeçar</button><select class="ctl" id="invSheet" aria-label="Trocar planilha">${invSheets().map(s => `<option value="${s.id}" ${s.id === I.sh.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>${xlsBtn("inventario conferido", aoa, "Excel")}</div>
+      <div class="hint">No iPhone/iPad: toque no campo e use <b>Escanear texto</b> do teclado para ler a etiqueta com a câmera.</div>`;
+  }
+  function invTry(term, fromPhoto) {
+    const { hit } = invFind(term);
+    if (hit.length === 1) { if (!hit[0].f) invMark(hit[0].k); invSt.q = ""; toast(`${hit[0].k} marcado como encontrado.`); invRender(); return true; }
+    invSt.q = term; invSt.tab = "pend"; invRender(); if (!fromPhoto && !hit.length) toast("Não achei essa etiqueta na lista.");
+    return false;
+  }
+  $("#invDlg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.invok) { invMark(b.dataset.invok); toast(`${b.dataset.invok} marcado como encontrado.`); invRender(); return; }
+    if (b.dataset.invundo) { invMark(b.dataset.invundo, false); invRender(); return; }
+    if (b.dataset.invtab) { invSt.tab = b.dataset.invtab; invRender(); return; }
+    if (b.dataset.invplace != null) { invSt.place = b.dataset.invplace; invSt.tab = "pend"; invRender(); return; }
+    if (b.dataset.invact === "restart") { if (b.dataset.armed) { state.inv.found = {}; state.inv.start = Date.now(); save(); invRender(); } else { b.dataset.armed = "1"; b.textContent = "Tocar de novo para apagar as marcações"; } return; }
+    if (b.dataset.inv === "close") $("#invDlg").close();
+  });
+  $("#invDlg").addEventListener("submit", e => { e.preventDefault(); const v = $("#invCode").value.trim(); if (v) invTry(v); });
+  $("#invDlg").addEventListener("input", e => { if (e.target.id === "invCode") { invSt.q = e.target.value; clearTimeout(invRender._t); invRender._t = setTimeout(() => { const p = e.target.selectionStart; invRender(); const i = $("#invCode"); i.focus(); try { i.setSelectionRange(p, p); } catch {} }, 250); } });
+  $("#invDlg").addEventListener("change", async e => {
+    if (e.target.id === "invSheet") { state.inv = { sheetId: e.target.value, found: {}, start: Date.now() }; save(); invSt.place = ""; invRender(); return; }
+    if (e.target.id === "invPhoto" && e.target.files[0]) {
+      const r = await readTag(e.target.files[0], invItems()?.items.map(x => x.k) || []);
+      invSt.photo = r.url; invSt.photoMsg = r.code ? `Li: ${r.code}` : r.msg;
+      if (!r.code || !invTry(r.code, true)) { invRender(); setTimeout(() => $("#invCode")?.focus(), 50); }
+    }
+  });
+
+  // ---------- Foto da etiqueta ----------
+  // Lê QR code ou código de barras (onde o navegador sabe ler). Texto impresso: a pessoa digita olhando a foto.
+  async function readTag(file, known = []) {
+    const url = await new Promise(res => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const s = Math.min(1, 480 / Math.max(img.width, img.height)), cv = document.createElement("canvas"); cv.width = img.width * s; cv.height = img.height * s; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); res(cv.toDataURL("image/jpeg", .8)); URL.revokeObjectURL(u); }; img.onerror = () => res(""); img.src = u; });
+    if (!("BarcodeDetector" in window)) return { url, msg: "Este aparelho não lê etiquetas sozinho. Digite o número que aparece na foto." };
+    try {
+      const bmp = await createImageBitmap(file), found = await new BarcodeDetector().detect(bmp);
+      const vals = found.map(f => String(f.rawValue || "").trim()).filter(Boolean);
+      if (!vals.length) return { url, msg: "Não achei QR code ou código de barras na foto. Digite o número que aparece nela." };
+      const kn = known.map(k => [k, norm(k)]);
+      for (const v of vals) { const nv = norm(v), hit = kn.find(([, k]) => k === nv) || kn.find(([, k]) => k.length >= 3 && nv.includes(k)); if (hit) return { url, code: hit[0] }; }
+      return { url, code: vals[0] };
+    } catch { return { url, msg: "Não consegui ler a foto. Digite o número que aparece nela." }; }
+  }
+  // "Foto da etiqueta" pelo chat: abre a câmera e depois a ficha do equipamento.
+  function fotoEtiqueta() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.setAttribute("capture", "environment");
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return;
+      const sh = equipSheet(), keys = sh ? [...new Set(sh.rows.map(r => String(r[raDetect(sh).equip ?? raDetect(sh).nomeEquip] ?? "").trim()).filter(Boolean))] : [];
+      const r = await readTag(f, keys);
+      openAssist();
+      if (r.code) { say(`${r.url ? `<img class="tag-photo" src="${r.url}" alt="Foto da etiqueta"><br>` : ""}Li a etiqueta: <b>${esc(r.code)}</b>.`); equipCard(r.code); return; }
+      say(`${r.url ? `<img class="tag-photo" src="${r.url}" alt="Foto da etiqueta"><br>` : ""}${esc(r.msg)}<div class="q-acts"><button type="button" class="linkbtn" data-act="ficha">Digitar o número</button></div>`);
+    };
+    inp.click();
+    return true;
+  }
+
+  // ---------- Clicar no gráfico para filtrar ----------
+  function chartPick(sh, c, label) {
+    if (!sh || sh.id !== state.activeSheet || label == null) return;
+    label = String(label);
+    if (/^(Outros|\(vazio\)|\(sem data\))/.test(label)) return toast("Esse grupo junta vários valores; não dá para filtrar por ele.");
+    const f = state.filter;
+    if (isDateCol(sh, c.label) || c.label === periodCol(sh)) {
+      if (c.dateGroup === "ano" || c.dateGroup === "dia") return toast("Para filtrar pelo gráfico, agrupe por mês.");
+      const P = periodInfo(sh); if (!P?.keys.some(k => k.key === label)) return toast("Não consegui usar esse mês como filtro.");
+      if (f.from === label && f.to === label) { f.from = ""; f.to = ""; toast("Filtro de mês tirado."); }
+      else { f.from = label; f.to = label; toast(`Filtro: ${label}. Toque de novo para tirar.`); }
+    } else {
+      const cur = (filterConds(sh).find(x => x[0] === c.label) || [c.label, []])[1];
+      const on = cur.length === 1 && norm(cur[0]) === norm(label);
+      setFilter(sh, c.label, on ? [] : [label]);
+      toast(on ? `Filtro de ${sh.columns[c.label]} tirado.` : `Filtro: ${sh.columns[c.label]} = ${label}. Toque de novo para tirar.`);
+    }
+    render();
+  }
+  document.addEventListener("click", e => {
+    const li = e.target.closest("[data-pick]"); if (!li || !state) return;
+    const c = state.charts.find(x => x.id === li.dataset.pickc); if (c) chartPick(sheet(), c, li.dataset.pick);
+  });
 
   /* =====================================================================
      Eventos
@@ -7780,6 +8132,11 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
     if (t.dataset.act === "tema") { applyTema(isLight() ? "escuro" : "claro"); return; }
     if (t.dataset.act === "ficha") { equipAsk(); return; }
     if (t.dataset.act === "drawer") { toggleDrawer(); return; }
+    if (t.dataset.xls) { xlsSave(t.dataset.xls); return; }
+    if (t.dataset.act === "agenda") { agendaOpen(sheet()); return; }
+    if (t.dataset.act === "inventario") { invOpen(); return; }
+    if (t.dataset.act === "foto") { fotoEtiqueta(); return; }
+    if (t.dataset.act === "invChatUndo") { invMark(t.dataset.k, false); t.closest(".msg")?.querySelector(".inv-done")?.classList.add("undone"); toast(`${t.dataset.k} voltou para pendente.`); t.remove(); return; }
     if (t.dataset.act === "newChat") { clearChat(); openAssist(); $("#cmdInput").focus(); return; }
     if (t.dataset.week === "show") { weeklyShow(); return; }
     if (t.dataset.week === "hide") { state.weekSeen = weekKey(TODAY); render(); toast("O resumo volta na próxima semana. Pelo chat: resumo da semana"); return; }
