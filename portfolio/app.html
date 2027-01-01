@@ -7752,6 +7752,19 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
   function toggleDrawer(open) { const a = $(".app"); a.classList.toggle("drawer-open", open ?? !a.classList.contains("drawer-open")); }
   $(".side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.closest(".nav-del") || !isPhone()) return; toggleDrawer(false); if (b.closest("[data-view],[data-sheet]")) closeAssist(); });
 
+  // Tocar fora de uma janela fecha, como o botão ×. A importação no passo 2 não fecha, para não perder o trabalho.
+  let dlgDownOut = null;
+  const outsideDlg = (d, e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  const topDlg = () => [...document.querySelectorAll("dialog.imp[open]")].pop();
+  document.addEventListener("pointerdown", e => { const d = topDlg(); dlgDownOut = d && !(d.contains(e.target) && e.target !== d) && outsideDlg(d, e) ? d : null; }, true);
+  document.addEventListener("click", e => {
+    const d = topDlg(); if (!d || d !== dlgDownOut || (d.contains(e.target) && e.target !== d) || !outsideDlg(d, e)) return;
+    dlgDownOut = null; e.stopPropagation(); e.preventDefault();
+    if (d.id === "impDlg" && /Passo 2/.test($("#impStep")?.textContent || "")) return toast("Use Cancelar para sair sem criar a planilha.");
+    const b = d.querySelector('.imp-head [aria-label^="Fechar"], [data-pass="cancel"]');
+    if (b) b.click();
+  }, true);
+
   // "Hoje": o que pede atenção, em lista curta por assunto.
   function hojeShow(sh) {
     const A = sh && attentionData(sh);
