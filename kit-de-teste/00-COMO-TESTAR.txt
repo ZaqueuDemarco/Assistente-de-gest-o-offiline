@@ -70,6 +70,17 @@ COMO USAR
    Perguntas: "quantas preventivas em outubro?", "qual equipamento teve mais corretivas?",
               "quantas corretivas por setor em outubro?", "quais O.S. estão atrasadas?"
 
+11-lista-de-equipamentos.xlsx (180 equipamentos inventados, com as MESMAS TAGs do arquivo 10: EQ-1001 a EQ-1180)
+   Tem fabricante, modelo, nº de série, setor, sala/leito, criticidade, valor de aquisição,
+   situação (em uso, reserva, em manutenção, desativado) e datas de calibração.
+   Conferir inventário: importe este arquivo, toque no cartão "Conferir inventário"
+   (ou digite "conferir inventário") e escolha esta planilha em "Trocar planilha", se precisar.
+   Teste: digite EQ-1051 e toque em Marcar; veja a aba "Por setor" e "Últimas marcações".
+   Pelo chat: "marque EQ-1002 como encontrado", "encontrei EQ-1010".
+   Com os arquivos 10 e 11 importados: "ficha EQ-1051", "equipamentos críticos", "agenda".
+   Perguntas: "quantos equipamentos por setor?", "quantos de criticidade alta?",
+              "qual o valor de aquisição por setor?", "quais estão desativados?"
+
 FILTROS (sem chat)
 - No painel, use a barra de filtros: período (de/até), Situação, Tipo, Setor... e "Procurar".
 - Pelo chat também: "filtrar corretivas do CTI em outubro", "procurar bomba de infusão", "limpar filtros".

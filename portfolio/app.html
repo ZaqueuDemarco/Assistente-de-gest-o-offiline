@@ -5601,7 +5601,7 @@
   // ---------- Ficha do equipamento ----------
   function equipSheet() {
     const cur = sheet();
-    if (cur) { const C = raDetect(cur); if (C.equip != null || C.nomeEquip != null) return cur; }
+    if (cur) { const C = raDetect(cur); if ((C.equip != null || C.nomeEquip != null) && C.tipo != null) return cur; } // lista de equipamentos sem O.S.: usa a planilha de O.S.
     const b = raBestSheet(); if (!b) return null;
     const C = raDetect(b); return C.equip != null || C.nomeEquip != null ? b : null;
   }
@@ -7932,6 +7932,8 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
   }
   let invSt = { tab: "pend", q: "", place: "", photo: "" };
   function invOpen() {
+    // Ainda sem marcações e apareceu uma lista de equipamentos melhor: passa a usar ela.
+    if (state.inv && !Object.keys(state.inv.found || {}).length) { const b = invPickSheet(); if (b && b.id !== state.inv.sheetId) state.inv = null; }
     if (!state.inv || !state.sheets.some(s => s.id === state.inv.sheetId)) { const sh = invPickSheet(); if (!sh) return say("Para conferir o inventário, importe a lista de equipamentos (com patrimônio ou TAG e, se tiver, o setor). Também serve a planilha de O.S.", "bot", "err"); state.inv = { sheetId: sh.id, found: {}, start: Date.now() }; save(); }
     invSt = { tab: "pend", q: "", place: "", photo: "" };
     invRender();
