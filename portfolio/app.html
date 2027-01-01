@@ -1076,6 +1076,7 @@
     .home-card b { font-size: 14px; font-weight: 700; }
     .home-card span:last-child { color: var(--muted); font-size: 12px; line-height: 1.35; }
     .home-note { margin: 0; text-align: center; color: var(--muted); font-size: 12.5px; }
+    .home-old { align-self: center; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 4px 8px; }
     .home-note code { font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; }
 
     /* "Hoje" na conversa */
@@ -1105,6 +1106,11 @@
     .toast { border-radius: 999px; background: #111a2e; color: #fff; border: 0; padding: 9px 16px; }
     .assist-toggle { border-radius: 999px; padding: 11px 18px; }
     .drawer-veil { display: none; }
+  }
+  @media screen and (max-width: 1180px) {
+    .assist.is-home { width: 100%; }
+    .assist.is-home .home { width: 100%; max-width: 760px; margin: 0 auto; }
+    .assist.is-home .st-chips, .assist.is-home .cmd { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
   }
   @media screen and (max-width: 760px) {
     .side { display: flex; position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 86vw); z-index: 60; transform: translateX(-104%); transition: transform .22s ease; box-shadow: 0 0 40px rgba(15,23,42,.25); padding-top: calc(18px + env(safe-area-inset-top, 0px)); visibility: hidden; }
@@ -3971,6 +3977,7 @@
   let revealAt = 0, pendingMsgs = 0, chatReady = false;
   function say(html, who = "bot", extra = "") {
     if (sayCapture && who === "bot") return sayCapture.push(html); // a IA resume o resultado na resposta dela
+    if (typeof homeForced !== "undefined" && homeForced) homeForced = false; // mensagem nova: sai da tela inicial
     const t = Date.now();
     daySep(t);
     const el = bubble(html, who, extra, t);
@@ -7724,12 +7731,16 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
       : `${state.sheets.length > 1 ? `${state.sheets.length} planilhas carregadas` : "Planilha carregada"}${sh ? `: <b>${esc(sh.name)}</b>` : ""}. Pergunte o que quiser ou toque em <b>+</b> para ver os pedidos prontos.`;
     el.innerHTML = `<div class="home-hi"><h2>${nome ? `Olá, ${esc(nome)}` : `${saudacao()}!`}</h2><p>O que vamos fazer?</p></div>
       <div class="home-grid">${HOME_CARDS.map(([i, t, d, a]) => `<button type="button" class="home-card" ${a}><span class="hc-ic" aria-hidden="true">${i}</span><b>${t}</b><span>${d}</span></button>`).join("")}</div>
-      <p class="home-note">${note}</p>`;
+      <p class="home-note">${note}</p>${log.querySelector(".msg") ? `<button type="button" class="linkbtn home-old" data-act="oldChat">Ver a conversa anterior</button>` : ""}`;
   }
   // Sem mensagens na conversa: mostra a tela inicial (saudação e atalhos) no lugar dela.
+  // Ao abrir o app (depois da capa) a tela inicial aparece mesmo com conversa salva; some na primeira mensagem nova.
+  var homeForced = false; // var: pode ser lida por say() antes desta linha rodar
+  function startHome() { homeForced = true; syncHome(); if (matchMedia("(max-width: 1180px)").matches) openAssist(); }
+  function showOldChat() { homeForced = false; syncHome(); log.scrollTop = log.scrollHeight; }
   function syncHome() {
     const a = $("#assist"); if (!a) return;
-    const home = !log.querySelector(".msg");
+    const home = homeForced || !log.querySelector(".msg");
     if (home) renderHome();
     a.classList.toggle("is-home", home);
   }
@@ -8107,6 +8118,7 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
     if (t.dataset.act === "tema") { applyTema(isLight() ? "escuro" : "claro"); return; }
     if (t.dataset.act === "ficha") { equipAsk(); return; }
     if (t.dataset.act === "drawer") { toggleDrawer(); return; }
+    if (t.dataset.act === "oldChat") { showOldChat(); return; }
     if (t.dataset.xls) { xlsSave(t.dataset.xls); return; }
     if (t.dataset.act === "agenda") { agendaOpen(sheet()); return; }
     if (t.dataset.act === "inventario") { invOpen(); return; }
@@ -8361,7 +8373,7 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
 
   // Início: carrega os dados salvos e só então desenha a tela.
   $("#view").innerHTML = `<div class="empty">Carregando seus dados…</div>`;
-  boot();
+  boot().then(startHome); // depois da capa: a tela inicial do assistente (saudação e atalhos)
   async function boot() {
   state = await loadState();
   let cloud = await cloudLoad();
@@ -8397,7 +8409,6 @@ Comandos do assistente: ${COMMANDS.map(c => c[0]).join(" | ")}`;
   updateLockBtn();
   updateTemaBtn();
   syncHome();
-  if (isPhone()) openAssist(); // no celular abre no assistente, como um app de conversa
   if (protKey && cloudDb && cloudLast === "") scheduleCloud(); // nuvem antiga sem criptografia: regrava protegida
   if (cfg.cover !== false) showCover();
   // Link próprio (GitHub Pages): guarda o assistente no aparelho para abrir mesmo sem internet.
